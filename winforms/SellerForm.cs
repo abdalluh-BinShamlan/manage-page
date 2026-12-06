@@ -196,13 +196,17 @@ public class SellerForm : Form
         _lblHeaderSub.Text = "إدخال بيانات الفاتورة والمنتج المرتجع لإعادته إلى المخزون";
         _contentHost.Controls.Clear();
 
-        var formCard = new Panel { Dock = DockStyle.Top, Height = 230, BackColor = Theme.CardBg, BorderStyle = BorderStyle.FixedSingle, Padding = new Padding(20) };
-        var txtInv = new TextBox { PlaceholderText = "رقم الفاتورة (INV-2026-884)", Location = new Point(20, 24), Width = 260, BorderStyle = BorderStyle.FixedSingle };
-        var txtProd = new TextBox { PlaceholderText = "اسم المنتج المرتجع", Location = new Point(300, 24), Width = 300, BorderStyle = BorderStyle.FixedSingle };
-        var txtQty = new TextBox { Text = "1", Location = new Point(620, 24), Width = 80, BorderStyle = BorderStyle.FixedSingle };
-        var txtReason = new TextBox { PlaceholderText = "سبب الإرجاع", Location = new Point(20, 74), Width = 680, BorderStyle = BorderStyle.FixedSingle };
+        var formCard = new Panel { Dock = DockStyle.Top, Height = 235, BackColor = Theme.CardBg, BorderStyle = BorderStyle.FixedSingle, Padding = new Padding(20) };
+        var lblInv = new Label { Text = "رقم الفاتورة", Font = Theme.LabelMd, AutoSize = true, Location = new Point(20, 14) };
+        var txtInv = new TextBox { PlaceholderText = "INV-2026-884", Location = new Point(20, 38), Width = 240, BorderStyle = BorderStyle.FixedSingle };
+        var lblProd = new Label { Text = "المنتج المرتجع", Font = Theme.LabelMd, AutoSize = true, Location = new Point(280, 14) };
+        var txtProd = new TextBox { PlaceholderText = "قارئ باركود ثنائي الأبعاد USB", Location = new Point(280, 38), Width = 300, BorderStyle = BorderStyle.FixedSingle };
+        var lblQty = new Label { Text = "الكمية", Font = Theme.LabelMd, AutoSize = true, Location = new Point(600, 14) };
+        var txtQty = new TextBox { Text = "1", Location = new Point(600, 38), Width = 80, BorderStyle = BorderStyle.FixedSingle };
+        var lblReason = new Label { Text = "سبب الإرجاع", Font = Theme.LabelMd, AutoSize = true, Location = new Point(20, 82) };
+        var txtReason = new TextBox { PlaceholderText = "استبدال بموديل آخر", Location = new Point(20, 106), Width = 660, BorderStyle = BorderStyle.FixedSingle };
         var btnSave = Theme.CreatePrimaryButton("تأكيد راجع المبيعات", 180, 38);
-        btnSave.Location = new Point(20, 126);
+        btnSave.Location = new Point(20, 158);
 
         var gridHost = new Panel { Dock = DockStyle.Fill, Padding = new Padding(0, 16, 0, 0) };
         var grid = Theme.CreateStyledGrid();
@@ -244,7 +248,7 @@ public class SellerForm : Form
             MessageBox.Show("تم تسجيل راجع المبيعات وتحديث المخزون بنجاح.", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
         };
 
-        formCard.Controls.AddRange(new Control[] { txtInv, txtProd, txtQty, txtReason, btnSave });
+        formCard.Controls.AddRange(new Control[] { lblInv, txtInv, lblProd, txtProd, lblQty, txtQty, lblReason, txtReason, btnSave });
         gridHost.Controls.Add(grid);
         _contentHost.Controls.Add(gridHost);
         _contentHost.Controls.Add(formCard);

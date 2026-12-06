@@ -178,7 +178,7 @@ public class CustomerForm : Form
         };
         var btnCheckout = Theme.CreatePrimaryButton("إتمام الطلب", 160, 40);
         btnCheckout.Enabled = AppStore.Instance.Cart.Count > 0;
-        btnCheckout.Location = new Point(680, 22);
+        summaryPanel.Resize += (_, _) => btnCheckout.Location = new Point(Math.Max(20, summaryPanel.ClientSize.Width - btnCheckout.Width - 20), 22);
         btnCheckout.Click += (_, _) =>
         {
             var created = AppStore.Instance.CheckoutCart();
@@ -258,12 +258,15 @@ public class CustomerForm : Form
         _lblHeaderSub.Text = "حدد رقم الطلب والمنتج المراد إرجاعه مع توضيح السبب";
         _contentHost.Controls.Clear();
 
-        var card = new Panel { Size = new Size(680, 340), BackColor = Theme.CardBg, BorderStyle = BorderStyle.FixedSingle, Padding = new Padding(24) };
-        var txtInv = new TextBox { PlaceholderText = "رقم الطلب / الفاتورة (INV-2026-884)", Location = new Point(24, 36), Width = 300, BorderStyle = BorderStyle.FixedSingle };
-        var txtProd = new TextBox { PlaceholderText = "اسم المنتج", Location = new Point(348, 36), Width = 300, BorderStyle = BorderStyle.FixedSingle };
-        var txtReason = new TextBox { PlaceholderText = "سبب طلب الاسترجاع...", Location = new Point(24, 96), Size = new Size(624, 110), Multiline = true, BorderStyle = BorderStyle.FixedSingle };
+        var card = new Panel { Size = new Size(680, 360), BackColor = Theme.CardBg, BorderStyle = BorderStyle.FixedSingle, Padding = new Padding(24) };
+        var lblInv = new Label { Text = "رقم الطلب / الفاتورة", Font = Theme.LabelMd, AutoSize = true, Location = new Point(24, 18) };
+        var txtInv = new TextBox { PlaceholderText = "INV-2026-884", Location = new Point(24, 42), Width = 300, BorderStyle = BorderStyle.FixedSingle };
+        var lblProd = new Label { Text = "اسم المنتج", Font = Theme.LabelMd, AutoSize = true, Location = new Point(348, 18) };
+        var txtProd = new TextBox { PlaceholderText = "طابعة باركود حرارية لاسلكية", Location = new Point(348, 42), Width = 300, BorderStyle = BorderStyle.FixedSingle };
+        var lblReason = new Label { Text = "سبب طلب الاسترجاع", Font = Theme.LabelMd, AutoSize = true, Location = new Point(24, 88) };
+        var txtReason = new TextBox { PlaceholderText = "اذكر سبب الاسترجاع...", Location = new Point(24, 112), Size = new Size(624, 115), Multiline = true, BorderStyle = BorderStyle.FixedSingle };
         var btnSend = Theme.CreatePrimaryButton("إرسال طلب الاسترجاع", 180, 40);
-        btnSend.Location = new Point(24, 236);
+        btnSend.Location = new Point(24, 250);
 
         btnSend.Click += (_, _) =>
         {
@@ -287,7 +290,7 @@ public class CustomerForm : Form
             MessageBox.Show("تم إرسال طلب استرجاع المنتج بنجاح، وسيتم مراجعته من قبل البائع.", "تم الإرسال", MessageBoxButtons.OK, MessageBoxIcon.Information);
         };
 
-        card.Controls.AddRange(new Control[] { txtInv, txtProd, txtReason, btnSend });
+        card.Controls.AddRange(new Control[] { lblInv, txtInv, lblProd, txtProd, lblReason, txtReason, btnSend });
         _contentHost.Controls.Add(card);
     }
 }

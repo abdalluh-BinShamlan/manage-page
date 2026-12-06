@@ -20,9 +20,9 @@ public class AddCustomerForm : Form
         var grid = new TableLayoutPanel
         {
             Location = new Point(28, 90),
-            Size = new Size(680, 380),
+            Size = new Size(680, 290),
             ColumnCount = 2,
-            RowCount = 4
+            RowCount = 3
         };
         grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50f));
         grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50f));
