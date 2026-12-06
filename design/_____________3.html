@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>واجهة البائع — Bridge Junction</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f3205976f57eb619===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-charcoal': '#262A2C',
+        'brand-amber': '#F5A623',
+        'brand-silver': '#B5B9BC',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#121617',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#262A2C',
+        'light-on-primary-container': '#E0E3E5',
+        'light-secondary': '#835500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEAE2C',
+        'light-on-secondary-container': '#291800',
+        'light-tertiary': '#4E4540',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFC',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFC',
+        'light-surface-dim': '#D7DADD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F6',
+        'light-surface-container': '#EBEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#E0E3E5',
+        'light-on-surface-variant': '#444749',
+        'light-outline': '#74777A',
+        'light-outline-variant': '#C4C7C9',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EEF1F3',
+        'dark-primary': '#C4C7C9',
+        'dark-on-primary': '#2D3133',
+        'dark-primary-container': '#262A2C',
+        'dark-on-primary-container': '#E0E3E5',
+        'dark-secondary': '#FFB955',
+        'dark-on-secondary': '#452B00',
+        'dark-secondary-container': '#DC9100',
+        'dark-on-secondary-container': '#291800',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101416',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2022',
+        'dark-surface-container-high': '#272B2D',
+        'dark-surface-container-highest': '#313537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#444749',
+        'dark-on-surface-variant': '#C4C7C9',
+        'dark-outline': '#8E9193',
+        'dark-outline-variant': '#444749',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-[260px_1fr]">
+    <!-- Seller Sidebar Shell -->
+    <aside class="bg-brand-charcoal text-light-on-primary-container p-gutter-lg flex flex-col justify-between gap-gutter-xl min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-dark-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJevjju1ZyGG_ayGjKkzGuFkyaVQHsCHlM6NCrdjSYq6XmdybkGkvVI0AsW292e6Q2n8OFceXG970qMCMNFSiWUdljfGoQTJo8VrZel68YmltWLfwSUYVEwI7Ou0ByWfqKFhKgREWPKor2pizlwjt4Povxf2-n69hCiuYpn5TKbFAV_IAXUI2VbJPReNcEOdH5yT_p7Wbyq3JFNK9HKTa4zLe-SvYdD__9HOseVg" alt="شعار Bridge Junction" class="w-11 h-11 rounded object-contain bg-brand-charcoal" data-stitch-original-src="50ff8dd5d1e7ddab===../../images/logo.png">
+          <div class="flex flex-col">
+            <span class="font-display text-title-md text-light-on-primary" data-design-text-token="title-md">Bridge Junction</span>
+            <span class="font-label text-label-md text-brand-amber" data-design-text-token="label-md">بوابة البائع</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="قائمة البائع">
+          <button type="button" onclick="switchSellerSection(&#39;overview&#39;)" data-nav="overview" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg text-right transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg">الرئيسية</span>
+          </button>
+
+          <a href="../add-product/AddProductForm.html" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-brand-silver hover:bg-dark-surface-container-high hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_box</span>
+            <span data-design-text-token="label-lg">إضافة منتج</span>
+          </a>
+
+          <button type="button" onclick="switchSellerSection(&#39;price&#39;)" data-nav="price" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-brand-silver hover:bg-dark-surface-container-high hover:text-light-on-primary font-label text-label-lg text-right transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sell</span>
+            <span data-design-text-token="label-lg">تعديل سعر</span>
+          </button>
+
+          <button type="button" onclick="switchSellerSection(&#39;orders&#39;)" data-nav="orders" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-brand-silver hover:bg-dark-surface-container-high hover:text-light-on-primary font-label text-label-lg text-right transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">استقبال طلبات</span>
+          </button>
+
+          <button type="button" onclick="switchSellerSection(&#39;returns&#39;)" data-nav="returns" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-brand-silver hover:bg-dark-surface-container-high hover:text-light-on-primary font-label text-label-lg text-right transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment_return</span>
+            <span data-design-text-token="label-lg">عمل راجع مبيعات</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <span class="font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">فهد القحطاني</span>
+          <span class="font-body text-label-md text-brand-silver" data-design-text-token="label-md">بائع معتمد</span>
+        </div>
+        <a href="../login/Login.html" aria-label="تسجيل الخروج" class="inline-flex items-center justify-center w-9 h-9 rounded bg-dark-surface-container-high text-brand-silver hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex flex-col min-h-screen">
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col">
+          <h1 id="seller-page-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">واجهة البائع</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">إدارة المنتجات والأسعار واستقبال الطلبات ومرتجعات المبيعات</p>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">
+          صلاحية: البائع
+        </span>
+      </header>
+
+      <main class="p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Overview Grid (4 Seller Modules) -->
+        <section id="seller-overview" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Card 1: إضافة منتج (Links to Add Product Form) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_box</span>
+                </div>
+                <span class="font-label text-label-md text-light-secondary" data-design-text-token="label-md">نموذج إدخال</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">إضافة منتج</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">الانتقال إلى فورم تعبئة بيانات المنتج الجديد وتحديد السعر والكمية.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end">
+              <a href="../add-product/AddProductForm.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-brand-charcoal transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">فتح فورم تعبئة المنتج</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 2: تعديل سعر (Empty View) -->
+          <article data-component-id="card-interactive-price" data-component-type="card" data-component-variant="interactive" onclick="switchSellerSection(&#39;price&#39;)" class="h-full cursor-pointer rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-12 h-12 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sell</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">تعديل سعر</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">تحديث أسعار المنتجات المسجلة في المتجر.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">واجهة عرض فارغة</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant text-title-lg" aria-hidden="true">arrow_back</span>
+            </footer>
+          </article>
+
+          <!-- Card 3: استقبال طلبات (Empty View) -->
+          <article data-component-id="card-interactive-orders" data-component-type="card" data-component-variant="interactive" onclick="switchSellerSection(&#39;orders&#39;)" class="h-full cursor-pointer rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-12 h-12 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">استقبال طلبات</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">استعراض طلبات العملاء الواردة ومتابعة حالتها.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">واجهة عرض فارغة</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant text-title-lg" aria-hidden="true">arrow_back</span>
+            </footer>
+          </article>
+
+          <!-- Card 4: عمل راجع مبيعات (Empty View) -->
+          <article data-component-id="card-interactive-returns" data-component-type="card" data-component-variant="interactive" onclick="switchSellerSection(&#39;returns&#39;)" class="h-full cursor-pointer rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-12 h-12 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment_return</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">عمل راجع مبيعات</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">تسجيل وإدارة فواتير مرتجعات المبيعات.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">واجهة عرض فارغة</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant text-title-lg" aria-hidden="true">arrow_back</span>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Section: Edit Price -->
+        <section id="seller-price" class="hidden flex flex-col gap-gutter-lg">
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+            <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">تعديل أسعار المنتجات</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">عدّل السعر مباشرة واضغط حفظ لتحديث التسعيرة في المتجر</p>
+              </div>
+              <button type="button" onclick="switchSellerSection(&#39;overview&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">العودة للرئيسية</span>
+              </button>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">رمز المنتج</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">المنتج</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">السعر الحالي</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">السعر الجديد (ر.س)</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">إجراء</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface-variant">BJ-PRD-1042</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface">طابعة باركود حرارية لاسلكية</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">450.00 ر.س</td>
+                    <td class="px-gutter-lg py-3.5"><input type="number" value="450.00" step="0.5" class="w-32 rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1.5 font-mono text-mono-md text-light-on-surface tabular-nums"></td>
+                    <td class="px-gutter-lg py-3.5"><button type="button" onclick="this.textContent=&#39;تم التحديث&#39;" class="px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-brand-charcoal transition-colors duration-state-change">تحديث السعر</button></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface-variant">BJ-PRD-1088</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface">قارئ باركود ثنائي الأبعاد USB</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">215.00 ر.س</td>
+                    <td class="px-gutter-lg py-3.5"><input type="number" value="215.00" step="0.5" class="w-32 rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1.5 font-mono text-mono-md text-light-on-surface tabular-nums"></td>
+                    <td class="px-gutter-lg py-3.5"><button type="button" onclick="this.textContent=&#39;تم التحديث&#39;" class="px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-brand-charcoal transition-colors duration-state-change">تحديث السعر</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- Section: Receive Orders -->
+        <section id="seller-orders" class="hidden flex flex-col gap-gutter-lg">
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+            <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">الطلبات الواردة</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">مراجعة طلبات العملاء الجديدة والموافقة على تجهيزها</p>
+              </div>
+              <button type="button" onclick="switchSellerSection(&#39;overview&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">العودة للرئيسية</span>
+              </button>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">رقم الطلب</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">العميل</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">عدد الأصناف</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">الإجمالي</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">الإجراء</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface-variant">#ORD-4091</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface">خالد عبدالله السالم</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">3 أصناف</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">1,350 ر.س</td>
+                    <td class="px-gutter-lg py-3.5"><button type="button" onclick="this.textContent=&#39;جاري التجهيز&#39;" class="px-gutter-md py-1.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">قبول وتجهيز</button></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface-variant">#ORD-4092</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface">مؤسسة آفاق للتجارة</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">5 أصناف</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">2,890 ر.س</td>
+                    <td class="px-gutter-lg py-3.5"><button type="button" onclick="this.textContent=&#39;جاري التجهيز&#39;" class="px-gutter-md py-1.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">قبول وتجهيز</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- Section: Sales Return -->
+        <section id="seller-returns" class="hidden flex flex-col gap-gutter-lg">
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+              <div class="flex flex-col">
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">تسجيل راجع مبيعات</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">إدخال بيانات الفاتورة والمنتج المرتجع لإعادته إلى المخزون</p>
+              </div>
+              <button type="button" onclick="switchSellerSection(&#39;overview&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">العودة للرئيسية</span>
+              </button>
+            </header>
+
+            <form class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg" onsubmit="event.preventDefault(); document.getElementById(&#39;seller-return-saved&#39;).classList.remove(&#39;hidden&#39;);">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">رقم الفاتورة</span>
+                <input type="text" required placeholder="INV-2026-884" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-mono text-mono-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">المنتج المرتجع</span>
+                <input type="text" required placeholder="قارئ باركود ثنائي الأبعاد USB" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">الكمية المرتجعة</span>
+                <input type="number" min="1" value="1" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-mono text-mono-md text-light-on-surface tabular-nums">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">سبب الإرجاع</span>
+                <input type="text" required placeholder="استبدال بموديل آخر" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface">
+              </label>
+              <div id="seller-return-saved" class="hidden md:col-span-2 rounded-md bg-light-surface-container-low border border-success p-gutter-md text-success">
+                <p class="font-label text-label-lg" data-design-text-token="label-lg">تم تسجيل راجع المبيعات وتحديث المخزون بنجاح.</p>
+              </div>
+              <div class="md:col-span-2 flex justify-end">
+                <button type="submit" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-brand-charcoal transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">تأكيد راجع المبيعات</span>
+                </button>
+              </div>
+            </form>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sellerTitles = {
+      overview: 'واجهة البائع',
+      price: 'تعديل سعر',
+      orders: 'استقبال طلبات',
+      returns: 'عمل راجع مبيعات'
+    };
+
+    function switchSellerSection(id) {
+      ['overview', 'price', 'orders', 'returns'].forEach(sec => {
+        document.getElementById('seller-' + sec).classList.toggle('hidden', sec !== id);
+      });
+      document.getElementById('seller-page-title').textContent = sellerTitles[id];
+      document.querySelectorAll('button.nav-item').forEach(btn => {
+        const active = btn.dataset.nav === id;
+        btn.className = active
+          ? 'nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg text-right transition-colors duration-state-change'
+          : 'nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-brand-silver hover:bg-dark-surface-container-high hover:text-light-on-primary font-label text-label-lg text-right transition-colors duration-state-change';
+      });
+    }
+  </script>
+
+
+</body></html>

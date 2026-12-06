@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>واجهة المدير — Bridge Junction</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f3205976f57eb619===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-charcoal': '#262A2C',
+        'brand-amber': '#F5A623',
+        'brand-silver': '#B5B9BC',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#121617',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#262A2C',
+        'light-on-primary-container': '#E0E3E5',
+        'light-secondary': '#835500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEAE2C',
+        'light-on-secondary-container': '#291800',
+        'light-tertiary': '#4E4540',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFC',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFC',
+        'light-surface-dim': '#D7DADD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F6',
+        'light-surface-container': '#EBEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#E0E3E5',
+        'light-on-surface-variant': '#444749',
+        'light-outline': '#74777A',
+        'light-outline-variant': '#C4C7C9',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EEF1F3',
+        'dark-primary': '#C4C7C9',
+        'dark-on-primary': '#2D3133',
+        'dark-primary-container': '#262A2C',
+        'dark-on-primary-container': '#E0E3E5',
+        'dark-secondary': '#FFB955',
+        'dark-on-secondary': '#452B00',
+        'dark-secondary-container': '#DC9100',
+        'dark-on-secondary-container': '#291800',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101416',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2022',
+        'dark-surface-container-high': '#272B2D',
+        'dark-surface-container-highest': '#313537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#444749',
+        'dark-on-surface-variant': '#C4C7C9',
+        'dark-outline': '#8E9193',
+        'dark-outline-variant': '#444749',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-[260px_1fr]">
+    <!-- Manager Sidebar Shell -->
+    <aside class="bg-brand-charcoal text-light-on-primary-container p-gutter-lg flex flex-col justify-between gap-gutter-xl min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-dark-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJevjju1ZyGG_ayGjKkzGuFkyaVQHsCHlM6NCrdjSYq6XmdybkGkvVI0AsW292e6Q2n8OFceXG970qMCMNFSiWUdljfGoQTJo8VrZel68YmltWLfwSUYVEwI7Ou0ByWfqKFhKgREWPKor2pizlwjt4Povxf2-n69hCiuYpn5TKbFAV_IAXUI2VbJPReNcEOdH5yT_p7Wbyq3JFNK9HKTa4zLe-SvYdD__9HOseVg" alt="شعار Bridge Junction" class="w-11 h-11 rounded object-contain bg-brand-charcoal" data-stitch-original-src="50ff8dd5d1e7ddab===../../images/logo.png">
+          <div class="flex flex-col">
+            <span class="font-display text-title-md text-light-on-primary" data-design-text-token="title-md">Bridge Junction</span>
+            <span class="font-label text-label-md text-brand-amber" data-design-text-token="label-md">لوحة المدير</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="قائمة المدير">
+          <button type="button" onclick="switchSection(&#39;overview&#39;)" data-nav="overview" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg text-right transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">الرئيسية</span>
+          </button>
+
+          <a href="../add-customer/AddCustomerForm.html" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-brand-silver hover:bg-dark-surface-container-high hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">إضافة عملاء</span>
+          </a>
+
+          <a href="../add-seller/AddSellerForm.html" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-brand-silver hover:bg-dark-surface-container-high hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg">إضافة بائعين</span>
+          </a>
+
+          <button type="button" onclick="switchSection(&#39;reports&#39;)" data-nav="reports" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-brand-silver hover:bg-dark-surface-container-high hover:text-light-on-primary font-label text-label-lg text-right transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">الاطلاع على تقارير</span>
+          </button>
+
+          <button type="button" onclick="switchSection(&#39;inventory&#39;)" data-nav="inventory" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-brand-silver hover:bg-dark-surface-container-high hover:text-light-on-primary font-label text-label-lg text-right transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">مراقبة المخزون المتبقي</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <span class="font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">سعيد أحمد</span>
+          <span class="font-body text-label-md text-brand-silver" data-design-text-token="label-md">المدير العام</span>
+        </div>
+        <a href="../login/Login.html" aria-label="تسجيل الخروج" class="inline-flex items-center justify-center w-9 h-9 rounded bg-dark-surface-container-high text-brand-silver hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex flex-col min-h-screen">
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col">
+          <h1 id="page-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">واجهة المدير</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">إدارة العملاء والبائعين ومتابعة التقارير والمخزون</p>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">
+          صلاحية: المدير
+        </span>
+      </header>
+
+      <main class="p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Section: Overview (4 Manager Modules) -->
+        <section id="section-overview" class="flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Card 1: إضافة عملاء (Links to Add Customer Form) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person_add</span>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary" data-design-text-token="label-md">نموذج إدخال</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">إضافة عملاء</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">فتح نموذج تعبئة بيانات العميل الجديد وتسجيل معلومات التواصل والحد الائتماني.</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end">
+                <a href="../add-customer/AddCustomerForm.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-brand-charcoal transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">فتح فورم تعبئة العميل</span>
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 2: إضافة بائعين (Links to Add Seller Form) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">storefront</span>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary" data-design-text-token="label-md">نموذج إدخال</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">إضافة بائعين</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">فتح نموذج تعبئة بيانات البائع الجديد وتحديد القسم ونسبة العمولة.</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end">
+                <a href="../add-seller/AddSellerForm.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-brand-charcoal transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">فتح فورم تعبئة البائع</span>
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 3: الاطلاع على تقارير (Empty / Structural View) -->
+            <article data-component-id="card-interactive-reports" data-component-type="card" data-component-variant="interactive" onclick="switchSection(&#39;reports&#39;)" class="h-full cursor-pointer rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-12 h-12 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bar_chart</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">الاطلاع على تقارير</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">عرض واجهة تقارير الأداء والمبيعات الدورية.</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">واجهة عرض فارغة</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant text-title-lg" aria-hidden="true">arrow_back</span>
+              </footer>
+            </article>
+
+            <!-- Card 4: مراقبة المخزون المتبقي (Empty / Structural View) -->
+            <article data-component-id="card-interactive-inventory" data-component-type="card" data-component-variant="interactive" onclick="switchSection(&#39;inventory&#39;)" class="h-full cursor-pointer rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-12 h-12 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">inventory_2</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">مراقبة المخزون المتبقي</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">عرض واجهة متابعة الكميات المتوفرة في المستودعات.</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">واجهة عرض فارغة</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant text-title-lg" aria-hidden="true">arrow_back</span>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Section: Reports -->
+        <section id="section-reports" class="hidden flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">إجمالي المبيعات الشهرية</span>
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">148,520 ر.س</span>
+              <span class="font-label text-label-md text-success" data-design-text-token="label-md">+12.4% عن الشهر الماضي</span>
+            </article>
+            <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">الطلبات المكتملة</span>
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">342 طلب</span>
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">متوسط قيمة الطلب 434 ر.س</span>
+            </article>
+            <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">صافي الأرباح</span>
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">38,910 ر.س</span>
+              <span class="font-label text-label-md text-success" data-design-text-token="label-md">هامش ربح 26.2%</span>
+            </article>
+            <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">نسبة المرتجعات</span>
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">2.1%</span>
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">7 طلبات استرجاع</span>
+            </article>
+          </div>
+
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+            <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">تقرير أداء البائعين</h2>
+              <button type="button" onclick="switchSection(&#39;overview&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">العودة للرئيسية</span>
+              </button>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">البائع</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">القسم</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">عدد الطلبات</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">إجمالي المبيعات</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">العمولة المستحقة</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface">فهد ناصر القحطاني</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface-variant">أجهزة نقاط البيع</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">148</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">72,400 ر.س</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-success tabular-nums">3,620 ر.س</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface">سلمان عبدالعزيز الحربي</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface-variant">مستلزمات مكتبية</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">119</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">49,820 ر.س</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-success tabular-nums">2,491 ر.س</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface">ريم محمد الدوسري</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface-variant">ملحقات وكابلات</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">75</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">26,300 ر.س</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-success tabular-nums">1,315 ر.س</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- Section: Inventory -->
+        <section id="section-inventory" class="hidden flex flex-col gap-gutter-lg">
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+            <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">حالة المخزون المتبقي في المستودعات</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">متابعة الكميات المتوفرة وتنبيهات انخفاض المخزون</p>
+              </div>
+              <button type="button" onclick="switchSection(&#39;overview&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">العودة للرئيسية</span>
+              </button>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">رمز المنتج</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">اسم المنتج</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">التصنيف</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">الكمية المتبقية</th>
+                    <th class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface-variant">BJ-PRD-1042</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface">طابعة باركود حرارية لاسلكية</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface-variant">أجهزة نقاط البيع</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">42 قطعة</td>
+                    <td class="px-gutter-lg py-3.5"><span class="inline-flex px-2.5 py-1 rounded-full bg-light-surface-container-low text-success font-label text-label-md">متوفر</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface-variant">BJ-PRD-1088</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface">قارئ باركود ثنائي الأبعاد USB</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface-variant">أجهزة نقاط البيع</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">6 قطع</td>
+                    <td class="px-gutter-lg py-3.5"><span class="inline-flex px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">مخزون منخفض</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface-variant">BJ-SUP-2015</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface">ورق إيصالات حراري 80 ملم (كرتون)</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface-variant">مستلزمات مكتبية</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">120 كرتون</td>
+                    <td class="px-gutter-lg py-3.5"><span class="inline-flex px-2.5 py-1 rounded-full bg-light-surface-container-low text-success font-label text-label-md">متوفر</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface-variant">BJ-ACC-3011</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface">درج نقدية معدني 5 خانات</td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface-variant">ملحقات وكابلات</td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">0 قطعة</td>
+                    <td class="px-gutter-lg py-3.5"><span class="inline-flex px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md">نفذ من المخزون</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const titles = {
+      overview: 'واجهة المدير',
+      reports: 'الاطلاع على تقارير',
+      inventory: 'مراقبة المخزون المتبقي'
+    };
+
+    function switchSection(id) {
+      ['overview', 'reports', 'inventory'].forEach(sec => {
+        document.getElementById('section-' + sec).classList.toggle('hidden', sec !== id);
+      });
+      document.getElementById('page-title').textContent = titles[id];
+      document.querySelectorAll('button.nav-item').forEach(btn => {
+        const active = btn.dataset.nav === id;
+        btn.className = active
+          ? 'nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg text-right transition-colors duration-state-change'
+          : 'nav-item flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-brand-silver hover:bg-dark-surface-container-high hover:text-light-on-primary font-label text-label-lg text-right transition-colors duration-state-change';
+      });
+    }
+  </script>
+
+
+</body></html>
